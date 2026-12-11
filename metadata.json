@@ -1,0 +1,6 @@
+{
+  "name": "Alba Coffee — Connected Café Ecosystem",
+  "description": "A multi-surface café ecosystem (Cashier POS, Barista KDS, Customer QR Ordering, and Manager Admin) running on one shared domain model, one store, and one simulated clock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

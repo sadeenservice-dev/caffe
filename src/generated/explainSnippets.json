@@ -1,0 +1,146 @@
+{
+  "domain-model": {
+    "id": "domain-model",
+    "file": "src/domain/types.ts",
+    "startLine": 2,
+    "endLine": 15,
+    "lineCount": 14,
+    "code": "export type Brand<K, T> = K & { readonly __brand?: T };\nexport type Cents = number; // Integer cents, e.g. 460 = $4.60\n\nexport type CategoryId = Brand<string, 'CategoryId'>;\nexport type ProductId = Brand<string, 'ProductId'>;\nexport type IngredientId = Brand<string, 'IngredientId'>;\nexport type OrderId = Brand<string, 'OrderId'>;\nexport type OrderLineId = Brand<string, 'OrderLineId'>;\nexport type TicketId = Brand<string, 'TicketId'>;\nexport type PaymentId = Brand<string, 'PaymentId'>;\nexport type RefundId = Brand<string, 'RefundId'>;\nexport type ShiftId = Brand<string, 'ShiftId'>;\nexport type StaffId = Brand<string, 'StaffId'>;\nexport type TableId = Brand<string, 'TableId'>;"
+  },
+  "design-system-tokens": {
+    "id": "design-system-tokens",
+    "file": "src/index.css",
+    "startLine": 5,
+    "endLine": 23,
+    "lineCount": 19,
+    "code": ":root,\n:root[data-theme=\"light\"] {\n  --bg: #F4EFE7;\n  --surface: #FBF8F3;\n  --surface-2: #EFE9DE;\n  --raised: #FFFFFF;\n  --ink: #3D3730;\n  --ink-2: #4D463F;\n  --muted: #6A6259;\n  --line: rgba(61, 55, 48, 0.07);\n  --rule: rgba(61, 55, 48, 0.07);\n  --brand: #2F5D4A;\n  --brand-hover: #264C3C;\n  --brand-soft: #DDE8E0;\n  --brand-ink: #F7F5EF;\n  --caramel: #965B33;\n  --ok: #356B4C;\n  --warn: #8F6113;\n  --danger: #A64A3B;"
+  },
+  "customer-qr-engine": {
+    "id": "customer-qr-engine",
+    "file": "src/logic/customerQr.ts",
+    "startLine": 137,
+    "endLine": 153,
+    "lineCount": 17,
+    "code": "  if (tableId) {\n    const unpaidQrOrders = openOrders.filter(\n      (o) =>\n        o.tableId === tableId &&\n        o.status !== 'CLOSED' &&\n        o.status !== 'VOIDED' &&\n        (o.source === 'QR' || o.isUnpaidQrOrder) &&\n        getOrderRemainingDueCents(o.id) > 0\n    );\n    const unpaidQrSubmissionCount = unpaidQrOrders.reduce((count, ord) => {\n      const selfIsQr = ord.source === 'QR' ? 1 : 0;\n      const mergedQrCount = ord.mergedFromIds ? ord.mergedFromIds.length : 0;\n      return count + Math.max(1, selfIsQr + mergedQrCount);\n    }, 0);\n    if (unpaidQrSubmissionCount >= config.maxUnpaidQrOrdersPerTable) {\n      return { allowed: false, reason: 'MAX_UNPAID_REACHED', message: `This table already has ${unpaidQrSubmissionCount} unpaid QR orders open (limit ${config.maxUnpaidQrOrdersPerTable}). Settle the open check or pay now to place another order.`, unpaidQrCountOnTable: unpaidQrSubmissionCount, cooldownRemainingSeconds: 0 };\n    }"
+  },
+  "inventory-depletion-and-availability": {
+    "id": "inventory-depletion-and-availability",
+    "file": "src/logic/inventory.ts",
+    "startLine": 184,
+    "endLine": 200,
+    "lineCount": 17,
+    "code": "  let minServings = Infinity;\n  let limitingIngredient: Ingredient | undefined;\n\n  for (const req of reqs) {\n    if (req.quantity <= 0) continue;\n    const ing = ingredientsById[req.ingredientId];\n    const onHand = ing ? Math.max(0, ing.onHand) : 0;\n    const possibleServings = Math.floor(onHand / req.quantity);\n    if (possibleServings < minServings) {\n      minServings = possibleServings;\n      limitingIngredient = ing;\n    }\n  }\n  if (minServings <= 0) {\n    const ingName = limitingIngredient?.name || 'Required ingredient';\n    return { status: 'UNAVAILABLE', servingsRemaining: 0, limitingIngredientId: limitingIngredient?.id, limitingIngredientName: ingName, reason: `${ingName} is out` };\n  }"
+  },
+  "pricing-and-shift-math": {
+    "id": "pricing-and-shift-math",
+    "file": "src/logic/pricing.ts",
+    "startLine": 301,
+    "endLine": 314,
+    "lineCount": 14,
+    "code": "  const totalRevenuePrincipalCents =\n    cashSalesPrincipalCents +\n    cardSalesPrincipalCents +\n    walletSalesPrincipalCents -\n    approvedCashRefundsCents -\n    approvedNonCashRefundsCents;\n\n  const totalTipsCents = cashTipsCents + cardTipsCents + walletTipsCents;\n\n  const expectedCashCents =\n    shift.openingFloatCents +\n    cashSalesPrincipalCents +\n    cashTipsCents -\n    approvedCashRefundsCents;"
+  },
+  "recipe-cost-and-margin": {
+    "id": "recipe-cost-and-margin",
+    "file": "src/logic/recipes.ts",
+    "startLine": 396,
+    "endLine": 413,
+    "lineCount": 18,
+    "code": "    const costCents = ingredientBreakdown.reduce(\n      (sum, row) => sum + row.lineCostCents,\n      0\n    );\n    const priceCents =\n      product.basePriceCents + (matchingSizeOpt?.priceDeltaCents || 0);\n    const marginCents = priceCents - costCents;\n    const marginPercent =\n      priceCents > 0 ? Math.round((marginCents / priceCents) * 100) : 0;\n\n    return {\n      size,\n      priceCents,\n      sellPriceCents: priceCents,\n      costCents,\n      marginCents,\n      marginPercent,\n      servingsPossible: avail.servingsRemaining,"
+  },
+  "recipe-what-breaks-if": {
+    "id": "recipe-what-breaks-if",
+    "file": "src/logic/recipes.ts",
+    "startLine": 668,
+    "endLine": 676,
+    "lineCount": 9,
+    "code": "  const simulatedIngredients: Record<string, Ingredient> = {\n    ...ingredientsById,\n    [ingredientId]: { ...targetIng, onHand: 0 },\n  };\n  const affectedProducts: WhatBreaksIfProductItem[] = [];\n  const unavailableProducts: WhatBreaksIfProductItem[] = [];\n  const optionDisabledProducts: WhatBreaksIfProductItem[] = [];\n  const milkSwapOnlyProducts: WhatBreaksIfProductItem[] = [];\n  const affectedOptions: WhatBreaksIfImpactResult['affectedOptions'] = [];"
+  },
+  "days-of-cover": {
+    "id": "days-of-cover",
+    "file": "src/logic/recipes.ts",
+    "startLine": 937,
+    "endLine": 953,
+    "lineCount": 17,
+    "code": "  const total14d = usageSeries14d.reduce((s, d) => s + d.usedQuantity, 0);\n  const avgDailyUsage = Math.max(\n    1,\n    Math.round(total14d / Math.max(1, usageSeries14d.length))\n  );\n\n  const daysOfCover =\n    ingredient.onHand <= 0\n      ? 0\n      : Number((ingredient.onHand / avgDailyUsage).toFixed(1));\n\n  const daysOfCoverLabel =\n    ingredient.onHand <= 0\n      ? '0.0 d (Out)'\n      : daysOfCover >= 30\n      ? '30+ d'\n      : `${daysOfCover.toFixed(1)} d`;"
+  },
+  "rush-and-pause-engine": {
+    "id": "rush-and-pause-engine",
+    "file": "src/logic/rush.ts",
+    "startLine": 55,
+    "endLine": 72,
+    "lineCount": 18,
+    "code": "  if (\n    ticketsPerBarista >= config.rushTicketsPerBarista ||\n    queuedItemCount >= config.rushItemsThreshold\n  ) {\n    const ruleFired =\n      ticketsPerBarista >= config.rushTicketsPerBarista\n        ? `${openTicketCount} open tickets with ${baristasOnDuty} ${baristaWord}`\n        : `${queuedItemCount} active items queued with ${baristasOnDuty} ${baristaWord}`;\n\n    return {\n      level: 'RUSH',\n      ruleFired,\n      openTicketCount,\n      queuedItemCount,\n      baristasOnDuty,\n      ticketsPerBarista,\n    };\n  }"
+  },
+  "order-state-machine": {
+    "id": "order-state-machine",
+    "file": "src/logic/stateMachine.ts",
+    "startLine": 20,
+    "endLine": 28,
+    "lineCount": 9,
+    "code": "const ALLOWED_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {\n  OPEN: ['SENT', 'READY', 'VOIDED'],\n  SENT: ['PREPARING', 'READY', 'VOIDED'],\n  PREPARING: ['READY', 'VOIDED'],\n  READY: ['SERVED', 'CLOSED', 'PREPARING'],\n  SERVED: ['CLOSED', 'PREPARING'],\n  CLOSED: [],\n  VOIDED: [],\n};"
+  },
+  "kds-ticket-priority": {
+    "id": "kds-ticket-priority",
+    "file": "src/logic/ticketPriority.ts",
+    "startLine": 160,
+    "endLine": 179,
+    "lineCount": 20,
+    "code": "  return evaluated.sort((a, b) => {\n    if (a.priority.isLatePinned && b.priority.isLatePinned) {\n      if (a.ticket.createdAt !== b.ticket.createdAt) {\n        return a.ticket.createdAt - b.ticket.createdAt;\n      }\n      return a.ticket.orderNumber - b.ticket.orderNumber;\n    }\n    if (a.priority.isLatePinned !== b.priority.isLatePinned) {\n      return a.priority.isLatePinned ? -1 : 1;\n    }\n    if (b.priority.score !== a.priority.score) {\n      return b.priority.score - a.priority.score;\n    }\n    if (a.ticket.createdAt !== b.ticket.createdAt) {\n      return a.ticket.createdAt - b.ticket.createdAt;\n    }\n    if (a.ticket.orderNumber !== b.ticket.orderNumber) {\n      return a.ticket.orderNumber - b.ticket.orderNumber;\n    }\n    return a.ticket.id.localeCompare(b.ticket.id);"
+  },
+  "wait-estimate-engine": {
+    "id": "wait-estimate-engine",
+    "file": "src/logic/waitEstimate.ts",
+    "startLine": 112,
+    "endLine": 130,
+    "lineCount": 19,
+    "code": "  const barParallelism =\n    1 + (baristasOnDutyCount - 1) * config.parallelismEfficiency;\n  const totalBarItems = barItemCount + newBarItems;\n  const totalKitchenItems = kitchenItemCount + newKitchenItems;\n  const isRushActive =\n    barItemCount >= config.rushQueueThresholdItems ||\n    kitchenItemCount >= config.rushQueueThresholdItems;\n  const barRushFactor =\n    totalBarItems > config.rushQueueThresholdItems ? config.rushMultiplier : 1.0;\n  const kitchenRushFactor =\n    totalKitchenItems > config.rushQueueThresholdItems\n      ? config.rushMultiplier\n      : 1.0;\n  const effectiveNewBarSec = newOrderLines.length === 0 ? 90 : newBarSeconds;\n  const effectiveNewKitchenSec = newOrderLines.length === 0 ? 0 : newKitchenSeconds;\n  const rawBarWaitSec =\n    ((barQueueSeconds + effectiveNewBarSec) / barParallelism) * barRushFactor;\n  const rawKitchenWaitSec =\n    (kitchenQueueSeconds + effectiveNewKitchenSec) * kitchenRushFactor;"
+  },
+  "demo-dock": {
+    "id": "demo-dock",
+    "file": "src/portfolio/DemoDock.tsx",
+    "startLine": 83,
+    "endLine": 93,
+    "lineCount": 11,
+    "code": "  const requestNavigate = (route: string, role?: SessionRole) => {\n    if (portfolio.hasActiveProductDraft) {\n      setPendingNav({ route, role });\n      return;\n    }\n    portfolio.closeDock();\n    if (portfolio.splitView.enabled) {\n      portfolio.disableSplitView();\n    }\n    portfolio.navigateTo(route, role);\n  };"
+  },
+  "system-map": {
+    "id": "system-map",
+    "file": "src/portfolio/SystemMapSvg.tsx",
+    "startLine": 57,
+    "endLine": 66,
+    "lineCount": 10,
+    "code": "  const openTicketCount = state.tickets.filter((t) => t.status !== 'DONE').length;\n  const openOrderCount = state.orders.filter(\n    (o) => o.status !== 'CLOSED' && o.status !== 'VOIDED'\n  ).length;\n  const latestOrigin = state.events[0]?.surfaceOrigin || 'POS';\n\n  const handleOpenDoor = (door: SystemDoor) => {\n    void api.setSession(door.role);\n    portfolio.navigateTo(door.route, door.role);\n  };"
+  },
+  "admin-overview-and-attention": {
+    "id": "admin-overview-and-attention",
+    "file": "src/store/selectors.ts",
+    "startLine": 1436,
+    "endLine": 1451,
+    "lineCount": 16,
+    "code": "export function selectAdminNeedsAttention(\n  state: AlbaStoreState\n): NeedsAttentionItem[] {\n  const items: NeedsAttentionItem[] = [];\n\n  const activeShift = selectActiveShift(state);\n  if (!activeShift) {\n    items.push({\n      id: 'attn-shift-closed',\n      type: 'SHIFT_NOT_OPEN',\n      urgencyRank: 1,\n      title: 'Shift not opened yet',\n      detail: 'Register is locked at Shift Gate during opening hours.',\n      primaryActionLabel: 'Open shift on POS',\n    });\n  }"
+  },
+  "event-bus-and-commands": {
+    "id": "event-bus-and-commands",
+    "file": "src/store/store.ts",
+    "startLine": 228,
+    "endLine": 241,
+    "lineCount": 14,
+    "code": "  private emitEvent(\n    event: Omit<DomainEvent, 'id' | 'timestamp'>\n  ): DomainEvent {\n    const fullEvent: DomainEvent = {\n      ...event,\n      id: asId<DomainEventId>(`evt-${this.state.now}-${this.eventCounter++}`),\n      timestamp: this.state.now,\n    };\n    this.state = {\n      ...this.state,\n      events: [fullEvent, ...this.state.events].slice(0, 80),\n    };\n    return fullEvent;\n  }"
+  },
+  "delivery-recovery": {
+    "id": "delivery-recovery",
+    "file": "src/store/store.ts",
+    "startLine": 3304,
+    "endLine": 3317,
+    "lineCount": 14,
+    "code": "    if (input.idempotencyKey) {\n      const existing = this.state.deliveries.find(\n        (d) => d.idempotencyKey === input.idempotencyKey\n      );\n      if (existing) return { ok: true, data: existing.id };\n    }\n    const deliveryId = asId<DeliveryId>(`del-${this.state.now}-${this.eventCounter++}`);\n    const updatedIngredients = { ...this.state.ingredients };\n    const newMovements = [...this.state.stockMovements];\n    const unavailableProductIdsBefore = new Set(\n      this.state.products\n        .filter((p) => !p.isArchived && selectProductAvailability(this.state, p.id, 'Medium').status === 'UNAVAILABLE')\n        .map((p) => p.id)\n    );"
+  },
+  "theme-and-comfort": {
+    "id": "theme-and-comfort",
+    "file": "src/utils/preferences.ts",
+    "startLine": 76,
+    "endLine": 91,
+    "lineCount": 16,
+    "code": "export function setComfortSettings(next: Partial<ComfortSettings>): ComfortSettings {\n  const merged: ComfortSettings = {\n    ...getComfortSettings(),\n    ...next,\n  };\n  if (typeof window !== 'undefined') {\n    try {\n      window.localStorage.setItem(COMFORT_STORAGE_KEY, JSON.stringify(merged));\n    } catch {\n      // Storage blocked or quota exceeded — continue cleanly in memory\n    }\n  }\n  applyComfortToDom(merged);\n  notifyListeners();\n  return merged;\n}"
+  }
+}

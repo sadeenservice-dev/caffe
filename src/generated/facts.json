@@ -1,0 +1,359 @@
+{
+  "generatedAt": "2026-12-07T02:43:34.526Z",
+  "surfaces": 4,
+  "entityTypeCount": 40,
+  "commandCount": 93,
+  "selectorCount": 44,
+  "eventTypeCount": 55,
+  "explainEntryCount": 42,
+  "snippetCount": 18,
+  "domExplainTagCount": 39,
+  "seededCatalog": {
+    "products": 24,
+    "ingredients": 20,
+    "categories": 4,
+    "tables": 12,
+    "staff": 9
+  },
+  "tests": {
+    "coreSuite": 20,
+    "portfolioSuite": 4,
+    "totalTests": 24
+  },
+  "eventCatalog": [
+    {
+      "type": "OrderStarted",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "DraftSaved",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "LineAdded",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "LineEdited",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "LineRemoved",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "OrderSent",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "TicketFlaggedModified",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "TicketStarted",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "TicketCompleted",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "LineCompleted",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "TicketUndone",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "ModificationAcknowledged",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "LineRemade",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "WasteReported",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "WasteLogged",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "BaristasChanged",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "RushDetected",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "RushCleared",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "PauseSuggested",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "ProductPaused",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "ProductResumed",
+      "producer": "Barista Display (KDS) / Rush Engine",
+      "effects": "Recalculates live wait estimates, Call Board status, and item availability"
+    },
+    {
+      "type": "OrderReady",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "OrderHandedOver",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "PaymentTaken",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "SplitProgress",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "OrderServed",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "OrderVoided",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "RefundRequested",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "RefundApproved",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "RefundDecided",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "OrdersMerged",
+      "producer": "Cashier POS / Shared Order Store",
+      "effects": "Updates POS ticket, Barista KDS lines, Guest status, and pantry stock"
+    },
+    {
+      "type": "StockDepleted",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "StockAlertRaised",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "StockCounted",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "ReorderLevelChanged",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "DeliveryReceived",
+      "producer": "Inventory & Recipe Engine",
+      "effects": "Appends typed StockMovement, updates days of cover, and toggles option availability"
+    },
+    {
+      "type": "ShiftOpened",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "ShiftClosed",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "GuestSessionStarted",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "GuestOrderPlaced",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "CheckMerged",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "PaymentTakenByGuest",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "UnpaidOrderMarked",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "StaffRequested",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "PickupSlotReserved",
+      "producer": "Customer QR / Takeaway",
+      "effects": "Merges table checks, dispatches station tickets, and alerts counter POS"
+    },
+    {
+      "type": "ProductUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "ProductArchived",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "RecipeUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "PriceChanged",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "StaffUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "RosterUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "TableUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "TableTokenRotated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "SettingsUpdated",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    },
+    {
+      "type": "AuditEntryAdded",
+      "producer": "Shift & Manager Admin",
+      "effects": "Reconciles cash drawer math, approvals, roster capacity, and audit trail"
+    }
+  ],
+  "workedExamples": {
+    "wait-estimate": {
+      "title": "Seeded vs Morning Rush Wait Estimate",
+      "inputSummary": "4 open tickets, 2 baristas on duty",
+      "outputSummary": "4–6 min (Bar is running 4 drinks deep) -> 15–17 min during rush"
+    },
+    "pos-wait-estimate-chip": {
+      "title": "Live Counter Quote",
+      "inputSummary": "2 baristas, 3 bar tickets",
+      "outputSummary": "4–6 min (305s bar queue)"
+    },
+    "rush-and-pause-engine": {
+      "title": "Morning Rush Load & Pause Suggestion",
+      "inputSummary": "6 bar tickets (1055s load)",
+      "outputSummary": "RUSH: suggests pausing \"Latte\" saving ~2m/order"
+    },
+    "pos-menu-tile-availability": {
+      "title": "3 Medium Oat Lattes Sold",
+      "inputSummary": "Start at 660 ml Oat milk (3 servings left)",
+      "outputSummary": "Oat milk drops to 0 ml -> Oat milk option auto-disables across POS & Guest QR"
+    },
+    "recipe-cost-and-margin": {
+      "title": "Latte Gross Margin Matrix",
+      "inputSummary": "Latte Medium $5.10 sell price vs Espresso + Whole Milk recipe",
+      "outputSummary": "43% gross margin ($2.92 cost)"
+    },
+    "recipe-what-breaks-if": {
+      "title": "What Breaks If Espresso Beans Hit Zero",
+      "inputSummary": "Simulated outage: ing-espresso-beans onHand = 0 g",
+      "outputSummary": "10 menu items become unavailable cleanly"
+    },
+    "days-of-cover": {
+      "title": "Oat Milk 14-Day Cover",
+      "inputSummary": "660 ml on hand vs 14-day historical + live consumption",
+      "outputSummary": "2.5 days cover (263 ml/day)"
+    },
+    "kds-ticket-priority": {
+      "title": "Top Priority Station Ticket",
+      "inputSummary": "4 open station tickets scored",
+      "outputSummary": "#104 (KITCHEN) · Allergy flag, Oldest"
+    },
+    "table-qr-token-resolution": {
+      "title": "Table 3 QR Resolution",
+      "inputSummary": "Token \"table-3\" at Tue 08:10 UTC",
+      "outputSummary": "Valid · Table 3 (Main Room)"
+    },
+    "pricing-and-shift-math": {
+      "title": "Morning Shift Expected Cash",
+      "inputSummary": "Float $250.00 + cash sales & tips",
+      "outputSummary": "Expected drawer cash: $261.00"
+    }
+  },
+  "bundleMetrics": {
+    "jsAssetCount": 28,
+    "totalJsKb": 2040.9,
+    "totalCssKb": 72.4,
+    "largestJsChunkKb": 1148
+  },
+  "lighthouseMetrics": null
+}
